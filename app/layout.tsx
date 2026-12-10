@@ -2,8 +2,7 @@ import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
-import { StoreProvider } from "@/lib/store"
-import { SkipLink, Toasts } from "@/components/site"
+import { SkipLink } from "@/components/brand"
 import { cn } from "@/lib/utils"
 import { BANNER_SCRIPT, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
 
@@ -47,11 +46,10 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: BANNER_SCRIPT }} />
       </head>
       <body className="flex min-h-svh flex-col">
-        <StoreProvider>
-          <SkipLink />
-          {children}
-          <Toasts />
-        </StoreProvider>
+        <SkipLink />
+        {/* El store y los avisos viven en app/(app)/layout.tsx: la home (app/page.tsx) no los necesita
+            y así no carga su JavaScript. */}
+        {children}
       </body>
     </html>
   )

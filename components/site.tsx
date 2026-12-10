@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
@@ -22,6 +21,7 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
+import { LogoMark } from "@/components/brand"
 import { formatPrice, type Course } from "@/lib/data"
 import { BANNER_CLOSED_KEY } from "@/lib/site"
 import { ROLE_HOME, ROLE_LABEL, STATUS_LABEL, useStore, type Role, type TrainingStatus } from "@/lib/store"
@@ -38,33 +38,6 @@ export function Logo({ className }: { className?: string }) {
       <LogoMark className="h-8" />
       <span className="text-lg">Avala</span>
     </Link>
-  )
-}
-
-/** Imagen del logo (decorativa: el nombre siempre va al lado en texto). */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <Image
-      src="/img/logo.webp"
-      alt=""
-      // Tamaño al que se ve (h-8 = 32 px; proporción del original 1727×1262).
-      // next/image genera el srcset a partir de estos valores: con 1727 servía 1920/3840 px.
-      width={44}
-      height={32}
-      priority
-      className={cn("w-auto", className)}
-    />
-  )
-}
-
-export function SkipLink() {
-  return (
-    <a
-      href="#main"
-      className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-    >
-      Saltar al contenido
-    </a>
   )
 }
 

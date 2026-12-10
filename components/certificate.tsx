@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { formatDate, getCourse } from "@/lib/data"
 import { useStore, type Certificate } from "@/lib/store"
-import { LogoMark } from "@/components/site"
+import { LogoMark } from "@/components/brand"
 
 const noopSubscribe = () => () => {}
 

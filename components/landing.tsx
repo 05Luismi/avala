@@ -4,7 +4,7 @@
 import Link from "next/link"
 import { ArrowRight, Award, Building2, Check, ChevronDown, CirclePlay, ClipboardCheck, Menu, QrCode, Star } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { LogoMark } from "@/components/site"
+import { LogoMark } from "@/components/brand"
 import { CATEGORIES, COURSES, PASS_MARK, PLANS, formatPrice, type Course } from "@/lib/data"
 
 const NAV = [
