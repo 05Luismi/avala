@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
-import { PageLoading } from "@/components/site"
 import { ForCompanies } from "./for-companies"
 
 export const metadata: Metadata = {
@@ -9,10 +7,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/empresas" },
 }
 
-export default function Page() {
-  return (
-    <Suspense fallback={<PageLoading />}>
-      <ForCompanies />
-    </Suspense>
-  )
+// Se renderiza en el servidor con ?curso= ya resuelto: así todo el texto está en el HTML
+// sin JavaScript (antes useSearchParams dejaba solo el esqueleto de carga).
+export default async function Page({ searchParams }: PageProps<"/empresas">) {
+  const { curso } = await searchParams
+  return <ForCompanies courseSlug={typeof curso === "string" ? curso : undefined} />
 }

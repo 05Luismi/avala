@@ -3,7 +3,6 @@
 // P04 · Para empresas: modo empresa en tres pasos, planes y formulario de contacto
 
 import * as React from "react"
-import { useSearchParams } from "next/navigation"
 import { Check, CircleCheck, FileText, Route, Upload } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -12,9 +11,9 @@ import { PublicShell } from "@/components/site"
 import { PLANS, getCourse } from "@/lib/data"
 import { useStore } from "@/lib/store"
 
-export function ForCompanies() {
-  const params = useSearchParams()
-  const course = getCourse(params.get("curso") ?? "")
+/** `courseSlug` llega de ?curso= (desde «Solicitar para mi empresa» en la ficha del curso). */
+export function ForCompanies({ courseSlug }: { courseSlug?: string }) {
+  const course = getCourse(courseSlug ?? "")
   const { update } = useStore()
   const [form, setForm] = React.useState({ company: "", person: "", email: "", size: "", message: course ? `Nos interesa el curso «${course.title}» para nuestro equipo.` : "" })
   const [errors, setErrors] = React.useState<Record<string, string>>({})

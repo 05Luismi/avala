@@ -34,6 +34,14 @@ const visibleText = (html) =>
   check("Portada: JSON-LD Organization con contacto y PostalAddress", !!org && !!org.email && org.address?.["@type"] === "PostalAddress")
 }
 
+// 1b. Páginas interiores: su texto principal también tiene que estar en el HTML sin JS
+for (const path of ["/cursos", "/cursos/react-desde-cero", "/empresas", "/empresas?curso=react-desde-cero"]) {
+  const res = await get(path, "text/html")
+  const html = await res.text()
+  const text = visibleText(html)
+  check(`${path} → 200 con ≥ 500 caracteres sin JS y un <h1>`, res.status === 200 && text.length >= 500 && /<h1[\s>]/.test(html), `${text.length} caracteres`)
+}
+
 // 2. Negociación Markdown
 {
   const md = await get("/", "text/markdown")
