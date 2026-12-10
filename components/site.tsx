@@ -359,7 +359,7 @@ export function SiteHeader() {
           className="order-last w-full sm:order-none sm:w-auto sm:flex-1"
           onSubmit={(e) => {
             e.preventDefault()
-            router.push(q.trim() ? `/?q=${encodeURIComponent(q.trim())}` : "/")
+            router.push(q.trim() ? `/cursos?q=${encodeURIComponent(q.trim())}` : "/cursos")
           }}
         >
           <label htmlFor="header-search" className="sr-only">
@@ -378,7 +378,7 @@ export function SiteHeader() {
           </div>
         </form>
         <nav aria-label="Principal" className="ml-auto flex flex-wrap items-center gap-1">
-          <NavLink href="/">Catálogo</NavLink>
+          <NavLink href="/cursos">Catálogo</NavLink>
           {user && (user.role === "alumno" || user.role === "empleado") && <NavLink href="/mi-aprendizaje">Mi aprendizaje</NavLink>}
           {user?.role === "rrhh" && <NavLink href="/empresa">Panel empresa</NavLink>}
           {user?.role === "admin" && <NavLink href="/admin">Administración</NavLink>}

@@ -34,15 +34,15 @@ describe("resolveMarkdown", () => {
     }
   })
 
-  it("la portada tiene más de 500 caracteres, un H1 y enlaza todos los cursos", () => {
-    const { body } = resolveMarkdown("/")
+  it.each(["/", "/cursos"])("%s tiene más de 500 caracteres, un H1 y enlaza todos los cursos", (path) => {
+    const { body } = resolveMarkdown(path)
     expect(body.length).toBeGreaterThan(500)
     expect(body.match(/^# /gm)).toHaveLength(1)
     for (const c of COURSES) expect(body).toContain(`/cursos/${c.slug}`)
   })
 
   it("los encabezados no se saltan niveles", () => {
-    for (const path of ["/", "/empresas", "/about", "/cursos/react-desde-cero"]) {
+    for (const path of ["/", "/cursos", "/empresas", "/about", "/cursos/react-desde-cero"]) {
       const levels = [...resolveMarkdown(path).body.matchAll(/^(#+) /gm)].map((m) => m[1].length)
       expect(levels[0], path).toBe(1)
       levels.forEach((l, i) => i > 0 && expect(l - levels[i - 1], path).toBeLessThanOrEqual(1))

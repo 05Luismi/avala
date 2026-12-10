@@ -171,7 +171,7 @@ export function Dashboard() {
                   inProgress.map((r) => <CourseRow key={r.course.slug} row={r} />)
                 ) : (
                   <EmptyState title="No tienes cursos en curso">
-                    <Link href="/" className={buttonVariants()}>Explorar el catálogo</Link>
+                    <Link href="/cursos" className={buttonVariants()}>Explorar el catálogo</Link>
                   </EmptyState>
                 ))}
               {tab === "completados" &&
@@ -199,7 +199,7 @@ export function Dashboard() {
                 ))}
             </div>
 
-            <Link href="/" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-2">
+            <Link href="/cursos" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-2">
               <Plus className="size-4" aria-hidden /> Explorar más cursos
             </Link>
           </div>

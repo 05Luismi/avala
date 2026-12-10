@@ -26,6 +26,12 @@ export const SITE_KEYWORDS = [
 export const CONTACT_EMAIL = "accesibilidad@avala.test"
 export const CONTACT_COUNTRY = "ES"
 
+/** Titular de la home (/). */
+export const HOME_TITLE = "Aprende de forma activa y demuéstralo."
+export const HOME_TEXT =
+  "Cursos online con vídeos que se paran para preguntarte, un test por módulo y un certificado que cualquiera puede comprobar. Para personas que quieren crecer y para pymes que forman a su equipo."
+
+/** Titular del catálogo (/cursos). */
 export const HERO_TITLE = "Aprende a tu ritmo con cursos prácticos"
 export const HERO_TEXT =
   "Vídeos que se paran para preguntarte, un test por módulo y un certificado que cualquiera puede comprobar con un código QR."
@@ -34,7 +40,8 @@ export const absoluteUrl = (path = "/") => `${SITE_URL}${path.startsWith("/") ? 
 
 /** Rutas públicas e indexables (sitemap y llms.txt). */
 export const PUBLIC_PAGES = [
-  { path: "/", title: "Catálogo de cursos" },
+  { path: "/", title: "Inicio" },
+  { path: "/cursos", title: "Catálogo de cursos" },
   { path: "/empresas", title: "Para empresas" },
   { path: "/validar", title: "Validar un certificado" },
   { path: "/about", title: "Sobre Avala" },
@@ -85,7 +92,7 @@ export function homeJsonLd() {
         publisher: { "@id": `${SITE_URL}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
-          target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?q={search_term_string}` },
+          target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/cursos?q={search_term_string}` },
           "query-input": "required name=search_term_string",
         },
       },

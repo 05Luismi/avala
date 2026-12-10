@@ -7,6 +7,8 @@ import {
   CONTACT_EMAIL,
   HERO_TEXT,
   HERO_TITLE,
+  HOME_TEXT,
+  HOME_TITLE,
   PUBLIC_PAGES,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -66,9 +68,9 @@ function courseLine(c: Course) {
 
 export function homeMarkdown() {
   return join(
-    `# ${HERO_TITLE}`,
+    `# ${HOME_TITLE}`,
     `> ${SITE_DESCRIPTION}`,
-    HERO_TEXT,
+    HOME_TEXT,
     "## Cómo funciona",
     [
       "- Cada lección es un vídeo que se para para hacerte preguntas; si fallas, ves una pista.",
@@ -78,9 +80,21 @@ export function homeMarkdown() {
     ].join("\n"),
     "## Cursos",
     [...COURSES].sort((a, b) => b.students - a.students).map(courseLine).join("\n"),
-    `Categorías: ${CATEGORIES.join(", ")}. Buscar en el catálogo: ${absoluteUrl("/?q=")}{término}.`,
+    `Categorías: ${CATEGORIES.join(", ")}. Catálogo completo con buscador y filtros: ${link("Cursos", "/cursos")}.`,
     "## ¿Formas a tu plantilla?",
     "Da de alta a tus empleados con un CSV, asígnales rutas con fecha límite y comprueba de un vistazo quién va al día, quién está en riesgo y quién ha vencido. Exporta el informe para la auditoría.",
+    SITE_LINKS
+  )
+}
+
+export function catalogMarkdown() {
+  return join(
+    `# ${HERO_TITLE}`,
+    HERO_TEXT,
+    "## Cursos",
+    [...COURSES].sort((a, b) => b.students - a.students).map(courseLine).join("\n"),
+    "## Buscar y filtrar",
+    `Buscar: ${absoluteUrl("/cursos?q=")}{término}. Filtrar por categoría: ${absoluteUrl("/cursos?categoria=")}{categoría}. Categorías: ${CATEGORIES.join(", ")}.`,
     SITE_LINKS
   )
 }
@@ -184,7 +198,8 @@ export function notFoundMarkdown(pathname: string) {
     "# 404 · Página no encontrada",
     `No existe ninguna página en \`${pathname}\` en ${SITE_NAME}. Puede que el enlace esté mal escrito o que el curso ya no esté publicado.`,
     [
-      `- Catálogo de cursos: ${absoluteUrl("/")}`,
+      `- Inicio: ${absoluteUrl("/")}`,
+      `- Catálogo de cursos: ${absoluteUrl("/cursos")}`,
       `- Guía para agentes: ${absoluteUrl("/llms.txt")}`,
       `- Mapa del sitio: ${absoluteUrl("/sitemap.xml")}`,
     ].join("\n")
@@ -209,6 +224,7 @@ export function resolveMarkdown(rawPath: string): { status: 200 | 404; body: str
   const ok = (body: string) => ({ status: 200 as const, body })
 
   if (pathname === "/") return ok(homeMarkdown())
+  if (pathname === "/cursos") return ok(catalogMarkdown())
   if (pathname === "/empresas") return ok(companiesMarkdown())
   if (pathname === "/accesibilidad") return ok(accessibilityMarkdown())
   if (pathname === "/validar") return ok(validateMarkdown())
@@ -254,13 +270,14 @@ export function llmsTxt() {
       "**How an agent should use it**",
       "",
       "- Read any page as Markdown by sending `Accept: text/markdown` to its normal URL (e.g. the homepage or a course page). Unknown paths return HTTP 404 with a Markdown body.",
-      `- Search the catalogue: ${absoluteUrl("/?q=")}{term} (HTML; the Markdown homepage lists every course).`,
+      `- Search the catalogue: ${absoluteUrl("/cursos?q=")}{term} (the Markdown version of ${absoluteUrl("/cursos")} lists every course).`,
       `- Verify a certificate: send the user to ${absoluteUrl("/validar/")}{CODE}.`,
       `- Buying, studying and the company dashboard are interactive and need a signed-in human in a browser: link the user to the right page instead of trying to complete those flows.`,
     ].join("\n"),
     "## When to use",
     [
-      `- ${link("Course catalogue", "/")}: the starting point to find a course by topic, level or price.`,
+      `- ${link("Home", "/")}: what Avala is and how learning works (interactive videos, module tests, QR certificates).`,
+      `- ${link("Course catalogue", "/cursos")}: the starting point to find a course by topic, level or price.`,
       `- ${link("For companies", "/empresas")}: when the user wants to train their staff; plans are priced per employee per month.`,
       `- ${link("Validate a certificate", "/validar")}: when the user needs to check that an Avala certificate is real.`,
     ].join("\n"),

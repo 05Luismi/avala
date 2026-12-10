@@ -134,7 +134,7 @@ export function CatalogPage() {
   function submitSearch(q: string) {
     setQuery(q)
     setPage(1)
-    router.replace(q ? `/?q=${encodeURIComponent(q)}` : "/", { scroll: false })
+    router.replace(q ? `/cursos?q=${encodeURIComponent(q)}` : "/cursos", { scroll: false })
     resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
@@ -468,7 +468,7 @@ function NoResults({
       </div>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         <Button onClick={onClear}>Limpiar filtros y búsqueda</Button>
-        <Link href="/" onClick={onClear} className={buttonVariants({ variant: "outline" })}>
+        <Link href="/cursos" onClick={onClear} className={buttonVariants({ variant: "outline" })}>
           Ver todas las categorías
         </Link>
       </div>

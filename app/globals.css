@@ -260,3 +260,40 @@ html[data-sin-banner] #aviso-empresas {
 html[data-sesion] .solo-sin-sesion {
   display: none;
 }
+
+/* ---------- Home (landing) oscura · paleta «Minimal Green» ---------- */
+@theme {
+  --color-pino-950: #051f20;
+  --color-pino-900: #0b2b26;
+  --color-pino-800: #163832;
+  --color-pino-700: #235347;
+  --color-pino-300: #8eb69b;
+  --color-pino-100: #daf1de;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+@layer components {
+  /* Tarjeta de cristal sobre fondo oscuro */
+  .glass {
+    background: linear-gradient(160deg, rgb(22 56 50 / 0.55), rgb(5 31 32 / 0.55));
+    border: 1px solid rgb(142 182 155 / 0.18);
+    box-shadow: inset 0 1px 0 rgb(218 241 222 / 0.06), 0 24px 48px -24px rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(12px);
+  }
+  /* Fondo de la home: luces verdes difuminadas, sin imágenes que descargar */
+  .landing-bg {
+    background:
+      radial-gradient(60% 45% at 12% 18%, rgb(35 83 71 / 0.55), transparent 70%),
+      radial-gradient(50% 40% at 92% 30%, rgb(22 56 50 / 0.7), transparent 70%),
+      radial-gradient(70% 50% at 50% 100%, rgb(35 83 71 / 0.35), transparent 70%),
+      #051f20;
+  }
+  .text-glow {
+    text-shadow: 0 0 32px rgb(142 182 155 / 0.35);
+  }
+}
+
+/* Home: el hero se pinta sin animación de entrada (contiene el LCP); el resto de secciones la conserva */
+.landing #main > :first-child {
+  animation: none;
+}

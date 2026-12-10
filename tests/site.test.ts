@@ -11,7 +11,7 @@ describe("sitemap.xml", () => {
   it("lista portada, páginas de confianza y cursos con URL absoluta y lastmod", () => {
     const urls = entries.map((e) => e.url)
     expect(urls).toContain("https://avala-omega.vercel.app/")
-    for (const p of ["/about", "/contact", "/privacy", "/empresas"]) expect(urls).toContain(`https://avala-omega.vercel.app${p}`)
+    for (const p of ["/cursos", "/about", "/contact", "/privacy", "/empresas"]) expect(urls).toContain(`https://avala-omega.vercel.app${p}`)
     for (const c of COURSES) expect(urls).toContain(`https://avala-omega.vercel.app/cursos/${c.slug}`)
     for (const e of entries) expect(e.lastModified).toBeInstanceOf(Date)
     expect(new Set(urls).size).toBe(urls.length)

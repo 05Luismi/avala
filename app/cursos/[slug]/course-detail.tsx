@@ -59,7 +59,10 @@ export function CourseDetail({ slug }: { slug: string }) {
                   <Link href="/" className="hover:underline">Inicio</Link> ›
                 </li>
                 <li>
-                  <Link href={`/?categoria=${encodeURIComponent(course.category)}`} className="hover:underline">
+                  <Link href="/cursos" className="hover:underline">Cursos</Link> ›
+                </li>
+                <li>
+                  <Link href={`/cursos?categoria=${encodeURIComponent(course.category)}`} className="hover:underline">
                     {course.category}
                   </Link>{" "}
                   ›

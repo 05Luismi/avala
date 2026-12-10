@@ -13,7 +13,7 @@ describe("proxy · negociación Markdown", () => {
     expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8")
     expect(res.headers.get("vary")).toContain("Accept")
     const body = await res.text()
-    expect(body).toMatch(/^# Aprende a tu ritmo/)
+    expect(body).toMatch(/^# Aprende de forma activa/)
     expect(body.length).toBeGreaterThan(500)
   })
 
