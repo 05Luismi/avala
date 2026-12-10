@@ -150,9 +150,14 @@ export function CatalogPage() {
   return (
     <PublicShell>
       {/* Hero con buscador */}
-      <section className="border-b bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
-          <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+      <section className="relative overflow-hidden border-b bg-card">
+        <div className="hero-bg" aria-hidden>
+          <span className="-top-24 -right-16 size-96 bg-[var(--brand-300)]" />
+          <span className="top-40 right-1/3 size-72 bg-[var(--brand-100)] [animation-delay:-6s]" />
+          <span className="-bottom-32 -left-24 size-80 bg-[var(--brand-300)] [animation-delay:-12s]" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:py-20">
+          <h1 className="text-gradient max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">
             {HERO_TITLE}
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
@@ -170,7 +175,7 @@ export function CatalogPage() {
             ))}
           </div>
           {ready && resume && (
-            <div className="mt-6 flex max-w-xl items-center gap-4 rounded-xl border bg-background p-3">
+            <div className="animate-pop mt-6 flex max-w-xl items-center gap-4 rounded-xl border bg-background/90 p-3 shadow-sm backdrop-blur">
               <CourseThumb course={resume.course} className="w-28 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Continuar aprendiendo</p>
@@ -233,7 +238,7 @@ export function CatalogPage() {
         <section aria-labelledby="resultados" className="min-w-0">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="resultados" ref={resultsRef} className="scroll-mt-4 text-xl font-bold">
+              <h2 id="resultados" ref={resultsRef} className="scroll-mt-28 text-xl font-bold">
                 {query ? <>Resultados para «{query}»</> : "Cursos destacados"}
               </h2>
               <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -290,9 +295,11 @@ export function CatalogPage() {
             />
           ) : (
             <>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {visible.map((c) => (
-                  <CourseCard key={c.slug} course={c} />
+              <div key={`${page}-${visible.map((c) => c.slug).join()}`} className="stagger mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {visible.map((c, i) => (
+                  <div key={c.slug} className="grid" style={{ "--i": i } as React.CSSProperties}>
+                    <CourseCard course={c} />
+                  </div>
                 ))}
               </div>
               {pages > 1 && (
@@ -316,8 +323,8 @@ export function CatalogPage() {
       </div>
 
       {/* Bloque empresas */}
-      <section className="mx-auto max-w-7xl px-4">
-        <div className="flex flex-col gap-6 rounded-2xl bg-primary p-8 text-primary-foreground md:flex-row md:items-center">
+      <section className="reveal mx-auto max-w-7xl px-4">
+        <div className="relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--brand-700)] to-[var(--brand-950)] p-8 text-primary-foreground shadow-xl shadow-primary/20 md:flex-row md:items-center">
           <Building2 className="size-12 shrink-0 opacity-80" aria-hidden />
           <div className="flex-1">
             <h2 className="text-2xl font-bold">¿Formas a tu plantilla?</h2>
@@ -392,7 +399,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-3 py-1 text-sm font-medium transition",
+        "rounded-full border px-3 py-1 text-sm font-medium transition duration-200 hover:-translate-y-0.5 active:scale-95",
         active ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"
       )}
     >
@@ -470,7 +477,7 @@ function NoResults({
         <ul className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {popular.map((c) => (
             <li key={c.slug}>
-              <Link href={`/cursos/${c.slug}`} className="flex flex-col gap-2 rounded-xl border bg-card p-3 hover:shadow-md">
+              <Link href={`/cursos/${c.slug}`} className="flex flex-col gap-2 rounded-xl border bg-card p-3 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <CourseThumb course={c} />
                 <span className="font-semibold">{c.title}</span>
                 <span className="text-sm">{formatPrice(c.price)}</span>

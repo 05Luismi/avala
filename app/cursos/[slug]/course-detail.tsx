@@ -103,7 +103,7 @@ export function CourseDetail({ slug }: { slug: string }) {
 
           {/* Caja de compra (siempre a la derecha) */}
           <aside aria-label="Comprar" className="lg:row-span-2">
-            <div className="sticky top-4 flex flex-col gap-3 rounded-xl border bg-background p-5 shadow-sm">
+            <div className="sticky top-24 flex flex-col gap-3 rounded-xl border bg-background p-5 shadow-sm">
               <p className="text-3xl font-bold">{formatPrice(course.price)}</p>
               {!ready ? (
                 <div className="h-12 animate-pulse rounded-2xl bg-muted" />

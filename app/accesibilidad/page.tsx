@@ -27,7 +27,7 @@ export default function Page() {
           plazo máximo de 20 días hábiles.
         </p>
 
-        <h2 id="legal" className="mt-8 scroll-mt-4 text-2xl font-bold">Términos y privacidad</h2>
+        <h2 id="legal" className="mt-8 scroll-mt-28 text-2xl font-bold">Términos y privacidad</h2>
         <p>
           Prototipo académico (Proyecto Intermodular DAW2, 2026-2027). Los pagos son de prueba con Stripe: no se cobra nada. Los datos
           que introduces se guardan solo en este navegador (localStorage) y puedes borrarlos desde Perfil y accesibilidad.

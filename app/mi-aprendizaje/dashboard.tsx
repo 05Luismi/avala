@@ -206,7 +206,7 @@ export function Dashboard() {
 
           {/* Columna lateral */}
           <aside className="flex flex-col gap-4" aria-label="Resumen">
-            <section id="certificados" aria-labelledby="certs-title" className="scroll-mt-4 rounded-xl border bg-card p-4">
+            <section id="certificados" aria-labelledby="certs-title" className="scroll-mt-28 rounded-xl border bg-card p-4">
               <h2 id="certs-title" className="flex items-center gap-2 font-semibold">
                 <Award className="size-4 text-cta" aria-hidden /> Mis certificados
               </h2>

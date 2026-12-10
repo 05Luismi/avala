@@ -218,7 +218,7 @@ export function Exam({ slug, moduleId }: { slug: string; moduleId: string }) {
       </main>
 
       {confirm && (
-        <div className="fixed inset-0 z-40 grid place-items-center bg-black/50 p-4">
+        <div className="animate-fade fixed inset-0 z-40 grid place-items-center bg-black/50 p-4">
           <div
             ref={confirmRef}
             role="alertdialog"
@@ -226,7 +226,7 @@ export function Exam({ slug, moduleId }: { slug: string; moduleId: string }) {
             aria-labelledby="confirm-title"
             aria-describedby="confirm-text"
             onKeyDown={(e) => e.key === "Escape" && setConfirm(false)}
-            className="w-full max-w-md rounded-xl border-2 bg-card p-5 shadow-2xl"
+            className="animate-pop w-full max-w-md rounded-xl border-2 bg-card p-5 shadow-2xl"
           >
             <h2 id="confirm-title" className="text-lg font-bold">¿Entregar el examen?</h2>
             <p id="confirm-text" className="mt-2 text-sm">

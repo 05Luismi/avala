@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 // Colores aproximados de --primary y --cta (globals.css) en hexadecimal.
-const PRIMARY = "#1e3a66"
+const PRIMARY = "#334f2f"
 const CTA = "#c8501a"
 
 export default function Image() {

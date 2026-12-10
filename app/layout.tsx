@@ -5,7 +5,7 @@ import "./globals.css"
 import { StoreProvider } from "@/lib/store"
 import { SkipLink, Toasts } from "@/components/site"
 import { cn } from "@/lib/utils"
-import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
+import { BANNER_SCRIPT, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -39,7 +39,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}>
+    // suppressHydrationWarning: BANNER_SCRIPT y las preferencias de accesibilidad tocan <html> antes de hidratar
+    <html lang="es" suppressHydrationWarning className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BANNER_SCRIPT }} />
+      </head>
       <body className="flex min-h-svh flex-col">
         <StoreProvider>
           <SkipLink />

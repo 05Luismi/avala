@@ -23,6 +23,7 @@ import {
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { formatPrice, type Course } from "@/lib/data"
+import { BANNER_CLOSED_KEY } from "@/lib/site"
 import { ROLE_HOME, ROLE_LABEL, STATUS_LABEL, useStore, type Role, type TrainingStatus } from "@/lib/store"
 
 // ---------- piezas pequeñas ----------
@@ -78,7 +79,7 @@ export function ProgressBar({ value, label, className }: { value: number; label?
       className={cn("h-2 w-full overflow-hidden rounded-full bg-muted ring-1 ring-border ring-inset", className)}
     >
       <div
-        className={cn("h-full rounded-full transition-all", value >= 100 ? "bg-success" : "bg-primary")}
+        className={cn("progress-fill h-full rounded-full transition-[width] duration-700 ease-out", value >= 100 ? "bg-success" : "bg-primary")}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
       />
     </div>
@@ -91,7 +92,7 @@ export function CourseThumb({ course, className }: { course: Course; className?:
       aria-hidden
       className={cn("relative grid aspect-video place-items-center overflow-hidden rounded-lg", className)}
       style={{
-        background: `linear-gradient(135deg, oklch(0.45 0.12 ${course.hue}), oklch(0.3 0.08 ${course.hue + 40}))`,
+        background: `linear-gradient(135deg, oklch(0.52 0.09 ${135 + (course.hue % 40)}), oklch(0.3 0.05 ${145 + (course.hue % 40)}))`,
       }}
     >
       <span className="px-3 text-center text-sm font-semibold text-white/95 drop-shadow">
@@ -130,9 +131,9 @@ export function StatusBadge({ status }: { status: TrainingStatus }) {
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 focus-within:-translate-y-1 focus-within:shadow-lg">
       <div className="relative">
-        <CourseThumb course={course} className="rounded-none" />
+        <CourseThumb course={course} className="rounded-none transition-transform duration-500 ease-out group-hover:scale-105" />
         {course.badge && (
           <span className="absolute top-2 left-2 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-foreground shadow">
             {course.badge}
@@ -162,11 +163,11 @@ export function PageLoading() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4 p-6" aria-busy="true" aria-live="polite">
       <span className="sr-only">Cargando…</span>
-      <div className="h-8 w-1/3 animate-pulse rounded-md bg-muted" />
-      <div className="h-4 w-2/3 animate-pulse rounded-md bg-muted" />
+      <div className="skeleton h-8 w-1/3 rounded-md" />
+      <div className="skeleton h-4 w-2/3 rounded-md" />
       <div className="grid gap-4 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-40 animate-pulse rounded-xl bg-muted" />
+          <div key={i} className="skeleton h-40 rounded-xl" />
         ))}
       </div>
     </div>
@@ -184,7 +185,7 @@ export function Toasts() {
           key={t.id}
           role="status"
           className={cn(
-            "pointer-events-auto flex items-start gap-2 rounded-lg border bg-card p-3 text-sm shadow-lg",
+            "animate-toast pointer-events-auto flex items-start gap-2 rounded-lg border bg-card p-3 text-sm shadow-lg",
             t.tone === "error" && "border-destructive/40",
             t.tone === "ok" && "border-success/40"
           )}
@@ -297,8 +298,8 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted",
-        active ? "text-foreground underline decoration-2 underline-offset-8" : "text-muted-foreground"
+        "nav-underline rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground",
+        active ? "text-foreground" : "text-muted-foreground"
       )}
     >
       {children}
@@ -313,16 +314,24 @@ export function SiteHeader() {
   const [closed, setClosed] = React.useState(false)
   const storedOpen = React.useSyncExternalStore(
     noopSubscribe,
-    () => localStorage.getItem("avala-banner-cerrado") !== "1",
-    () => false
+    () => localStorage.getItem(BANNER_CLOSED_KEY) !== "1",
+    () => true
   )
 
-  const showBanner = storedOpen && !closed && ready && (!user || user.role === "alumno")
+  // El aviso viene en el HTML del servidor (es lo primero que se pinta en móvil, el LCP).
+  // Antes de pintar, BANNER_SCRIPT (layout) lo oculta con CSS si ya se cerró o el usuario no es alumno;
+  // cuando el store está listo, React decide y sincroniza ese atributo.
+  const showBanner = storedOpen && !closed && (!ready || !user || user.role === "alumno")
+  React.useEffect(() => {
+    if (!ready) return
+    document.documentElement.toggleAttribute("data-sin-banner", !showBanner)
+    document.documentElement.toggleAttribute("data-sesion", !!user)
+  }, [ready, showBanner, user])
 
   return (
-    <header className="no-print border-b bg-card">
+    <header className="no-print sticky top-0 z-30 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       {showBanner && (
-        <div className="flex items-center justify-center gap-3 bg-primary px-4 py-2 text-center text-sm text-primary-foreground">
+        <div id="aviso-empresas" className="flex items-center justify-center gap-3 bg-primary px-4 py-2 text-center text-sm text-primary-foreground">
           <Building2 className="hidden size-4 sm:block" aria-hidden />
           <span>
             Formación para empresas: asigna cursos a tu equipo y sigue su progreso.{" "}
@@ -335,7 +344,7 @@ export function SiteHeader() {
             aria-label="Cerrar aviso de empresas"
             className="rounded p-1 hover:bg-white/15"
             onClick={() => {
-              localStorage.setItem("avala-banner-cerrado", "1")
+              localStorage.setItem(BANNER_CLOSED_KEY, "1")
               setClosed(true)
             }}
           >
@@ -375,12 +384,14 @@ export function SiteHeader() {
           {user?.role === "admin" && <NavLink href="/admin">Administración</NavLink>}
           {(!user || user.role === "alumno") && <NavLink href="/empresas">Empresas</NavLink>}
           <ContrastToggle />
-          {ready && !user && (
+          {/* Vienen en el HTML del servidor para que la cabecera no cambie de alto al hidratar (CLS);
+              si hay sesión guardada, BANNER_SCRIPT los oculta antes de pintar (.solo-sin-sesion). */}
+          {(!ready || !user) && (
             <>
-              <Link href="/login" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <Link href="/login" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "solo-sin-sesion")}>
                 Iniciar sesión
               </Link>
-              <Link href="/registro" className={buttonVariants({ size: "sm" })}>
+              <Link href="/registro" className={cn(buttonVariants({ size: "sm" }), "solo-sin-sesion")}>
                 Registrarse
               </Link>
             </>

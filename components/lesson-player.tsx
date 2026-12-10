@@ -162,7 +162,7 @@ export function LessonPlayer({
     <div className="overflow-hidden rounded-xl border bg-black text-white shadow-sm">
       <div
         className="relative aspect-video"
-        style={{ background: `linear-gradient(135deg, oklch(0.32 0.08 ${hue}), oklch(0.2 0.05 ${hue + 40}))` }}
+        style={{ background: `linear-gradient(135deg, oklch(0.34 0.06 ${135 + (hue % 40)}), oklch(0.22 0.04 ${145 + (hue % 40)}))` }}
         onKeyDown={(e) => {
           if (modal) return
           if (e.key === " " || e.key === "k") {
@@ -226,7 +226,7 @@ export function LessonPlayer({
 
         {/* Ventana de pregunta */}
         {modal && q && (
-          <div className="absolute inset-0 grid place-items-center overflow-y-auto bg-black/55 p-3">
+          <div className="animate-fade absolute inset-0 grid place-items-center overflow-y-auto bg-black/55 p-3">
             <div
               ref={dialogRef}
               role="dialog"
@@ -234,7 +234,7 @@ export function LessonPlayer({
               aria-labelledby="pregunta-titulo"
               aria-describedby="pregunta-contexto"
               onKeyDown={trapFocus}
-              className="w-full max-w-lg rounded-xl bg-card p-5 text-card-foreground shadow-2xl"
+              className="animate-pop w-full max-w-lg rounded-xl bg-card p-5 text-card-foreground shadow-2xl"
             >
               <div id="pregunta-contexto" className="flex justify-between text-xs text-muted-foreground">
                 <span>PREGUNTA RÁPIDA · El vídeo se ha pausado</span>

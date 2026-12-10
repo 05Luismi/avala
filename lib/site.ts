@@ -137,3 +137,14 @@ export function courseJsonLd(slug: string, withContext = true) {
 
 /** Serializa JSON-LD para un <script> sin permitir cerrar la etiqueta. */
 export const jsonLdString = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c")
+
+// ---------- aviso de empresas de la cabecera ----------
+
+export const BANNER_CLOSED_KEY = "avala-banner-cerrado"
+
+/**
+ * Script en línea para el <head>: marca <html data-sin-banner> antes del primer pintado si el aviso
+ * de empresas se cerró o hay sesión de un rol que no es alumno, y <html data-sesion> si hay sesión
+ * (oculta «Iniciar sesión / Registrarse»). Lee los mismos datos que el store.
+ */
+export const BANNER_SCRIPT = `try{var d=document.documentElement,s=JSON.parse(localStorage.getItem("avala-state-v1")||"null"),u=s&&s.session&&s.users&&s.users.find(function(x){return x.email===s.session});if(localStorage.getItem("${BANNER_CLOSED_KEY}")==="1"||(u&&u.role!=="alumno"))d.setAttribute("data-sin-banner","");if(u)d.setAttribute("data-sesion","")}catch(e){}`
