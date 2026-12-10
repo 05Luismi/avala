@@ -75,11 +75,19 @@ for (const path of ["/cursos", "/cursos/react-desde-cero", "/empresas", "/empres
   const xml = await sm.text()
   check("/sitemap.xml → XML con <loc> y <lastmod>", sm.status === 200 && xml.includes("<urlset") && xml.includes("<lastmod>"), `${(xml.match(/<loc>/g) ?? []).length} URLs`)
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  // Ora toma muestras de páginas interiores: todas deben dar 200 y traer su texto y un <h1> sin JS
+  let thin = 0
   for (const loc of locs) {
-    const r = await fetch(base + new URL(loc).pathname)
-    if (r.status !== 200) check(`  ${loc} → 200`, false, String(r.status))
+    const r = await fetch(base + new URL(loc).pathname, { headers: { accept: "text/html" } })
+    const html = await r.text()
+    const chars = visibleText(html).length
+    const h1 = (html.match(/<h1[\s>]/g) ?? []).length
+    if (r.status !== 200 || chars < 500 || h1 !== 1) {
+      thin++
+      check(`  ${loc} → 200, ≥ 500 caracteres sin JS y un <h1>`, false, `${r.status} · ${chars} caracteres · ${h1} h1`)
+    }
   }
-  check("  todas las URLs del sitemap responden 200", true)
+  check("  todas las URLs del sitemap: 200, ≥ 500 caracteres sin JS y un <h1>", thin === 0, `${locs.length} URLs`)
   const rb = await get("/robots.txt")
   check("/robots.txt enlaza el sitemap", rb.status === 200 && /Sitemap: https?:\/\/.+\/sitemap\.xml/.test(await rb.text()))
   const og = await get("/opengraph-image")

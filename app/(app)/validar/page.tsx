@@ -30,6 +30,19 @@ export default function Page() {
           </Field>
           <Button type="submit" size="lg">Comprobar</Button>
         </form>
+        <section aria-labelledby="como-funciona" className="mt-8 text-sm text-muted-foreground">
+          <h2 id="como-funciona" className="text-base font-semibold text-foreground">Qué comprueba la validación</h2>
+          <p className="mt-2">
+            Cada certificado de Avala se emite al aprobar todos los tests de un curso y lleva un código único y un QR que apunta a esta
+            página. Al comprobarlo verás:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>si el certificado es auténtico o el código no existe,</li>
+            <li>a quién pertenece y qué curso acredita,</li>
+            <li>la fecha en que se obtuvo.</li>
+          </ul>
+          <p className="mt-2">No hace falta crear una cuenta: cualquier empresa puede validar un certificado en segundos.</p>
+        </section>
       </div>
     </PublicShell>
   )
