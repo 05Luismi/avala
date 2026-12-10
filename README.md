@@ -54,3 +54,18 @@ Este prototipo no tiene backend: el estado (usuarios, progreso, certificados, em
 En la versión final, la matrícula la crea el servidor al recibir el webhook firmado de Stripe, y la validación de certificados consulta la base de datos.
 
 Fuera del MVP (según la Fase 02): tutor con IA, app nativa, pagos reales, varios idiomas y el editor de cursos completo (P21).
+
+## Agentes de IA y buscadores
+
+- La portada envía en el HTML una versión estática del catálogo (`app/catalog-static.tsx`), así que se lee sin JavaScript.
+- `proxy.ts`: con `Accept: text/markdown` cualquier página pública responde en Markdown (`Vary: Accept`); las rutas inexistentes, con un 404 en Markdown. Los textos salen de `lib/agent-content.ts`.
+- `/llms.txt`, `/sitemap.xml`, `/robots.txt` y `/opengraph-image` se generan desde `lib/data.ts` y `lib/site.ts` (URL pública: `NEXT_PUBLIC_SITE_URL`).
+- JSON-LD (`Organization`, `WebSite`, `Course`) en la portada y en las fichas de curso.
+- Páginas `/about`, `/contact` y `/privacy` (contenido en `lib/pages-content.ts`).
+
+```bash
+npm test                                   # tests unitarios (Vitest)
+npm run build && npm start                 # y en otra terminal:
+npm run verify:agents -- http://localhost:3000
+npm run verify:agents -- https://avala-omega.vercel.app   # tras desplegar
+```

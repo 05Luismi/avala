@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
@@ -33,11 +34,25 @@ export function Logo({ className }: { className?: string }) {
       className={cn("flex items-center gap-2 rounded-md font-bold tracking-tight text-primary", className)}
       aria-label="Avala, ir al inicio"
     >
-      <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-        <ShieldCheck className="size-5" aria-hidden />
-      </span>
+      <LogoMark className="h-8" />
       <span className="text-lg">Avala</span>
     </Link>
+  )
+}
+
+/** Imagen del logo (decorativa: el nombre siempre va al lado en texto). */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <Image
+      src="/img/logo.webp"
+      alt=""
+      // Tamaño al que se ve (h-8 = 32 px; proporción del original 1727×1262).
+      // next/image genera el srcset a partir de estos valores: con 1727 servía 1920/3840 px.
+      width={44}
+      height={32}
+      priority
+      className={cn("w-auto", className)}
+    />
   )
 }
 
@@ -419,8 +434,11 @@ export function SiteFooter() {
         <nav aria-label="Pie de página" className="flex flex-wrap gap-4">
           <Link href="/empresas" className="hover:text-foreground">Para empresas</Link>
           <Link href="/validar" className="hover:text-foreground">Validar certificado</Link>
+          <Link href="/about" className="hover:text-foreground">Sobre Avala</Link>
+          <Link href="/contact" className="hover:text-foreground">Contacto</Link>
           <Link href="/accesibilidad" className="hover:text-foreground">Accesibilidad</Link>
-          <Link href="/accesibilidad#legal" className="hover:text-foreground">Términos y privacidad</Link>
+          <Link href="/accesibilidad#legal" className="hover:text-foreground">Términos</Link>
+          <Link href="/privacy" className="hover:text-foreground">Privacidad</Link>
         </nav>
       </div>
     </footer>

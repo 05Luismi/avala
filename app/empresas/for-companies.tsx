@@ -9,14 +9,8 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Field, inputClass } from "@/components/auth-forms"
 import { PublicShell } from "@/components/site"
-import { getCourse } from "@/lib/data"
+import { PLANS, getCourse } from "@/lib/data"
 import { useStore } from "@/lib/store"
-
-const PLANS = [
-  { name: "Equipo", price: "9 €", per: "por empleado y mes", range: "De 5 a 25 empleados", features: ["Catálogo completo", "Rutas con fecha límite", "Panel con tres estados", "Informe exportable"] },
-  { name: "Pyme", price: "7 €", per: "por empleado y mes", range: "De 26 a 100 empleados", featured: true, features: ["Todo lo del plan Equipo", "Alta masiva por CSV", "Recordatorios", "Soporte por email en 24 h"] },
-  { name: "Pyme+", price: "5 €", per: "por empleado y mes", range: "De 101 a 249 empleados", features: ["Todo lo del plan Pyme", "Varios responsables de RR.HH.", "Cursos propios (próximamente)", "Soporte telefónico"] },
-]
 
 export function ForCompanies() {
   const params = useSearchParams()

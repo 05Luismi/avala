@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { PublicShell } from "@/components/site"
 
-export const metadata: Metadata = { title: "Accesibilidad y legales" }
+export const metadata: Metadata = { title: "Accesibilidad y legales", alternates: { canonical: "/accesibilidad" } }
 
 export default function Page() {
   return (
@@ -34,6 +34,7 @@ export default function Page() {
         </p>
         <p>
           Cookies: no usamos cookies de seguimiento. Solo se guarda el estado del prototipo y si has cerrado el aviso para empresas.
+          Más detalles en <a className="text-primary underline" href="/privacy">Privacidad</a>.
         </p>
       </article>
     </PublicShell>

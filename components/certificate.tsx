@@ -5,11 +5,12 @@
 import * as React from "react"
 import Link from "next/link"
 import { QRCodeSVG } from "qrcode.react"
-import { Copy, Download, Share2, ShieldCheck } from "lucide-react"
+import { Copy, Download, Share2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { formatDate, getCourse } from "@/lib/data"
 import { useStore, type Certificate } from "@/lib/store"
+import { LogoMark } from "@/components/site"
 
 const noopSubscribe = () => () => {}
 
@@ -34,7 +35,7 @@ export function CertificateCard({ cert, large }: { cert: Certificate; large?: bo
     >
       <div className="pointer-events-none absolute inset-2 rounded-lg border border-primary/20" aria-hidden />
       <div className="flex items-center justify-center gap-2 text-primary">
-        <ShieldCheck className={large ? "size-7" : "size-5"} aria-hidden />
+        <LogoMark className={large ? "h-9" : "h-6"} />
         <span className={cn("font-bold", large ? "text-xl" : "text-base")}>Avala</span>
       </div>
       <p className={cn("mt-3 tracking-[0.2em] text-neutral-500 uppercase", large ? "text-sm" : "text-[11px]")}>Certificado de aprovechamiento</p>

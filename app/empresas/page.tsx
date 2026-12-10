@@ -3,7 +3,11 @@ import { Suspense } from "react"
 import { PageLoading } from "@/components/site"
 import { ForCompanies } from "./for-companies"
 
-export const metadata: Metadata = { title: "Para empresas" }
+export const metadata: Metadata = {
+  title: "Para empresas",
+  description: "Formación para pymes: asigna cursos a tu plantilla con fecha límite y sigue su progreso. Planes desde 5 € por empleado y mes.",
+  alternates: { canonical: "/empresas" },
+}
 
 export default function Page() {
   return (

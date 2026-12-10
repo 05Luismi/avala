@@ -5,6 +5,7 @@ import "./globals.css"
 import { StoreProvider } from "@/lib/store"
 import { SkipLink, Toasts } from "@/components/site"
 import { cn } from "@/lib/utils"
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -14,12 +15,22 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Avala · Cursos online para personas y empresas",
+    default: SITE_TITLE,
     template: "%s · Avala",
   },
-  description:
-    "Cursos online con preguntas dentro del vídeo, test por módulo y certificado verificable con QR. Y un panel sencillo para que las pymes formen a su plantilla.",
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "es_ES",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({

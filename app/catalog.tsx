@@ -11,6 +11,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { CourseCard, CourseThumb, ProgressBar, PublicShell } from "@/components/site"
 import { CATEGORIES, formatPrice, getCourse, type Course, type Level } from "@/lib/data"
 import { courseStats, nextStep, publishedCourses, useStore } from "@/lib/store"
+import { HERO_TEXT, HERO_TITLE } from "@/lib/site"
 
 const LEVELS: Level[] = ["Básico", "Intermedio", "Avanzado"]
 const PRICES = [
@@ -152,11 +153,10 @@ export function CatalogPage() {
       <section className="border-b bg-card">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Aprende a tu ritmo con cursos prácticos
+            {HERO_TITLE}
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-            Vídeos que se paran para preguntarte, un test por módulo y un certificado que cualquiera puede comprobar con un
-            código QR.
+            {HERO_TEXT}
           </p>
           <SearchBox initial={query} onSubmit={submitSearch} />
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Categorías rápidas">

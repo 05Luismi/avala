@@ -59,6 +59,13 @@ export const CATEGORIES = [
   "Prevención de riesgos",
 ] as const
 
+// Planes para empresas (precio por empleado y mes)
+export const PLANS: { name: string; price: string; per: string; range: string; featured?: boolean; features: string[] }[] = [
+  { name: "Equipo", price: "9 €", per: "por empleado y mes", range: "De 5 a 25 empleados", features: ["Catálogo completo", "Rutas con fecha límite", "Panel con tres estados", "Informe exportable"] },
+  { name: "Pyme", price: "7 €", per: "por empleado y mes", range: "De 26 a 100 empleados", featured: true, features: ["Todo lo del plan Equipo", "Alta masiva por CSV", "Recordatorios", "Soporte por email en 24 h"] },
+  { name: "Pyme+", price: "5 €", per: "por empleado y mes", range: "De 101 a 249 empleados", features: ["Todo lo del plan Pyme", "Varios responsables de RR.HH.", "Cursos propios (próximamente)", "Soporte telefónico"] },
+]
+
 export const PASS_MARK = 7 // sobre 10
 
 // Helpers para escribir el contenido de forma compacta
