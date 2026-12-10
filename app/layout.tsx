@@ -9,9 +9,11 @@ import { BANNER_SCRIPT, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, 
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
+// Solo para códigos de certificado: sin precarga, para no competir con la fuente del texto principal.
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  preload: false,
 })
 
 export const metadata: Metadata = {
